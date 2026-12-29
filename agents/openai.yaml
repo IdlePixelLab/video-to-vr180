@@ -1,4 +1,4 @@
 interface:
   display_name: "Video to VR180 · 半球工坊"
-  short_description: "把普通视频转成双目 VR180，在本地检查立体感并按需传到 PICO"
-  default_prompt: "用 $video-to-vr180 把这条横屏视频转成 VR180 双目试片，先检查前景视差、边缘比例和音画同步。"
+  short_description: "把普通 2D 视频转成头显可播放的 VR180 立体视频"
+  default_prompt: "用 $video-to-vr180 把这段视频转成 VR180，保留原声，先看 5 秒试片。"

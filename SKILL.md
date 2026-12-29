@@ -1,6 +1,6 @@
 ---
 name: video-to-vr180
-description: Convert ordinary 2D video to stereoscopic VR180 or flat side-by-side MP4, check disparity, and optionally transfer or play on PICO. 用于将普通实拍或 AI 视频转为左右眼立体视频、诊断头显里只有平面或边缘拉伸、检查近景深度，或重播已导出的 VR180。
+description: 把普通 2D 视频转成头显可播放的 VR180 立体视频。适用于实拍和 AI 视频，也可检查重影、边缘拉伸或在 PICO 上播放。Convert 2D video to stereo VR180 or side-by-side 3D, check disparity, or play on PICO.
 ---
 
 # Video to VR180 · 半球工坊
