@@ -1,0 +1,7 @@
+# Components and provenance
+
+The MIT license covers this project's code, documentation and original valley animation. The video engine and example generator are distributed as source. The small demo exports are generated from that animation. No user footage, model weights, FFmpeg executables, headset applications or Apple model assets are bundled.
+
+- [Depth Anything V2 Small](https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf) is downloaded separately. The Small weights have their own [Apache 2.0 license](https://github.com/DepthAnything/Depth-Anything-V2). See `engine/weights.py` for the pinned revision, byte length and SHA-256. The optional mirror must pass the same hash.
+- Python dependencies include [PyTorch](https://pytorch.org/), [Transformers](https://github.com/huggingface/transformers), [Safetensors](https://github.com/huggingface/safetensors), [NumPy](https://numpy.org/), [OpenCV](https://opencv.org/), [Pillow](https://python-pillow.org/) and [imageio-ffmpeg](https://github.com/imageio/imageio-ffmpeg). The selected wheel may provide an [FFmpeg](https://ffmpeg.org/legal.html) executable with additional codec licenses. Dependencies retain their own terms. Inspect your build before redistributing binaries.
+- Apple VideoToolbox is an optional system framework. Android Platform Tools and the PICO player are separate software. This project is independent of those vendors.
