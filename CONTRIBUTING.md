@@ -15,4 +15,4 @@ uv pip install --python .venv/bin/python -r assets/engine/requirements-mac.lock
 
 For inference changes, also follow the [quick start](README.en.md) in a new project. Inspect a textured still, a moving occlusion, a low-texture interval, stereo direction, the first and last frames, audio timing and the effect of changing strength. Use new output names. Flag untested hardware explicitly.
 
-To regenerate the silent valley source in a new location, run `.venv/bin/python scripts/demo.py ../valley-new.mp4`. The demo export uses 1440 pixels per eye, 105° rectilinear input, strength 1.1, detail mode and ambient edges. The two tracked sample videos are intentional exceptions to the media ignore rule.
+To regenerate the silent valley source in a new location, run `.venv/bin/python scripts/demo.py ../valley-new.mp4`. The demo export uses 1440 pixels per eye, 105° rectilinear input, strength 1.1, detail mode and ambient edges. The two tracked valley videos are intentional exceptions to the media ignore rule. Keep the full Polang MP4s in GitHub Releases. Only its lightweight WebP and JPEG previews belong in the source tree.

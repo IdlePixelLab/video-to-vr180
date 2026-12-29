@@ -1,16 +1,50 @@
 # Video to VR180 · 半球工坊
 
-[English](README.en.md) · [下载 Skill](https://github.com/IdlePixelLab/video-to-vr180/archive/refs/heads/main.zip) · [下载 VR180 样片](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4) · [工程手册](references/production.md) · [MIT](LICENSE)
+[English](README.en.md) · [下载 Skill](https://github.com/IdlePixelLab/video-to-vr180/archive/refs/heads/main.zip) · [《破浪》双版本下载](https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1) · [工程手册](references/production.md) · [代码许可 MIT](LICENSE)
 
-**把普通视频做成头显里能看的双目 VR180。** 用 Codex 说一句话，或在命令行直接运行。准备好依赖和权重后，估深、合成立体、投影和验片都在本机进行。
+**把普通视频做成头显里能看的双目 VR180。** 用 Codex 说一句话，或直接运行命令行。准备好依赖和权重后，估深、合成立体、投影和验片都在本机进行。
 
-![原片画面。清晨，三只热气球漂过山谷。](docs/preview.jpg)
+## 《破浪》 · 第一人称皮划艇穿越激流
 
-## 先在头显里看 4 秒
+<a href="https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/polang.webp">
+    <img src="docs/polang.jpg" alt="《破浪》平面原片预览。皮划艇冲入峡谷，一片红枫叶从左前方掠过黄色艇尖。" width="100%">
+  </picture>
+</a>
 
-下载[热气球山谷 · VR180](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4)，在播放器选择 **180° 半球、左右 3D、左眼在左**。看大气球的吊篮与远处山脊之间的距离，再轻轻转头看两侧。样片为无声 HEVC，2880 × 1440，24 fps。可对照[平面原片](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley.mp4)或查看[样片生成代码](scripts/demo.py)。
+**第 5 秒，试着盯住那片枫叶。** 先看它从左岸飞向艇尖，再戴上头显看它掠过眼前时，与前艇和岩壁隔了多远。第 2 秒和第 8 秒还有两次白浪扑面。
 
-原片假设水平视角 105°，在 180° 半球里，左右各有约 37.5° 用环境色过渡。转头不会看到原拍摄范围以外的新景物。单目估深会产生近似的遮挡和视差，不能提供位置追踪或六自由度视频。
+| 下载同一镜头 | 分辨率 | 文件大小 | 怎么看 |
+| --- | --- | --- | --- |
+| [4K 平面原片（超分）](https://github.com/IdlePixelLab/video-to-vr180/releases/download/polang-v1/Polang_4K_2D.mp4) | 3840 × 2160 | 70.0 MB | 电脑或手机，普通 2D |
+| [VR180 双目版](https://github.com/IdlePixelLab/video-to-vr180/releases/download/polang-v1/Polang_4K_SBS_180.mp4) | 7680 × 3840 | 73.6 MB | 头显，180° 半球、左右 3D、左眼在左 |
+
+两版均约 10 秒，24 fps，HEVC MP4，保留 AAC 双声道原声。**VR180 版已在 PICO Space Pro 实机播放。** 请关闭播放器自带的 2D 转 3D。若只看到平面或两幅图，参见 [PICO 播放指南](references/pico.md)。
+
+<details>
+<summary>这个镜头是怎么做的？</summary>
+
+1. 用 Seedance 2.5 生成 1080p 横屏视频，在 Mac 上用 VideoToolbox 超分至 4K。上方动图取自这份平面原片。
+2. 自动估深时，枫叶一度被当成岩壁的一部分。我们为这个镜头单独修正了叶片深度，并在浪花遮住镜头时降低视差。其他素材需要按自己的时间点和轮廓调整，详见[前景修正与验片](references/production.md)。
+3. 按 105° 水平视角将普通透视画面映射到半球，左右各约 37.5° 使用环境柔光过渡。每眼封装为 3840 × 3840。原片之外没有新增实景，头部平移也不会显露被遮挡的背景。
+
+[查看两份视频的 SHA-256](https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1) · [素材说明](THIRD_PARTY.md)
+
+</details>
+
+## 轻量测试 · 热气球山谷
+
+[下载 4 秒 VR180 样片](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4) · [平面原片](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley.mp4) · [生成代码](scripts/demo.py)
+
+这条约 1.9 MB 的无声样片随 Skill 提供，适合先检查播放器。选择 180° 左右眼，观察最近的吊篮与远处山脊之间的距离。下方命令行示例使用这条素材。
+
+<details>
+<summary>查看热气球原片画面</summary>
+
+![清晨，三只热气球漂过山谷。](docs/preview.jpg)
+
+</details>
 
 ## 在 Codex 里用
 

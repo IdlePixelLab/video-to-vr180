@@ -1,16 +1,50 @@
 # Video to VR180
 
-[中文](README.md) · [Skill ZIP](https://github.com/IdlePixelLab/video-to-vr180/archive/refs/heads/main.zip) · [VR180 demo](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4) · [MIT](LICENSE)
+[中文](README.md) · [Skill ZIP](https://github.com/IdlePixelLab/video-to-vr180/archive/refs/heads/main.zip) · [Both Polang videos](https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1) · [MIT code license](LICENSE)
 
 Turn a monoscopic SDR clip into a stereo VR180 MP4 on your Mac. Use the Codex skill or run the tools independently. Depth inference, reprojection, encoding and checks run locally after setup.
 
-![The source animation shows three balloons above pine forests at sunrise.](docs/preview.jpg)
+## Polang (破浪) · Through the rapids by kayak
 
-## Try the 4-second clip
+<a href="https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1">
+  <picture>
+    <source media="(prefers-reduced-motion: no-preference)" srcset="https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/polang.webp">
+    <img src="docs/polang.jpg" alt="A red maple leaf sweeps past the yellow bow of a kayak in a narrow gorge. Preview of the flat source." width="100%">
+  </picture>
+</a>
 
-Download the [silent HEVC sample](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4). Choose **180°, equirectangular, side by side, left first** in a headset. Compare the nearest basket with the distant ridges. See the [flat source](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley.mp4) and [animation code](scripts/demo.py).
+**Watch the leaf at five seconds.** Follow it from the left bank to the bow. Then watch in a headset and compare its distance with the lead kayak and rock wall. Two waves briefly cover the view around seconds two and eight.
 
-The sample covers 105° horizontally. Soft peripheral light fills about 37.5° on each side. Depth is inferred from one view. The converter cannot recover unseen scenery, exact occlusions or positional parallax. Inspect fast foreground motion, reflections and spray on the actual headset.
+| Download the same shot | Resolution | Size | Playback |
+| --- | --- | --- | --- |
+| [4K flat source (upscaled)](https://github.com/IdlePixelLab/video-to-vr180/releases/download/polang-v1/Polang_4K_2D.mp4) | 3840 × 2160 | 70.0 MB | Standard 2D on a computer or phone |
+| [Stereo VR180](https://github.com/IdlePixelLab/video-to-vr180/releases/download/polang-v1/Polang_4K_SBS_180.mp4) | 7680 × 3840 | 73.6 MB | Headset, 180° equirectangular, side by side, left first |
+
+Both clips run for about 10 seconds at 24 fps and include HEVC video and AAC stereo audio in MP4. **The VR180 version was played on PICO Space Pro.** Turn off automatic 2D-to-3D conversion in the player.
+
+<details>
+<summary>How we made this shot</summary>
+
+1. We generated a 1080p landscape clip with Seedance 2.5 and upscaled it to 4K on a Mac using VideoToolbox. The animation above comes from this flat source.
+2. The depth model initially placed the leaf on the rock wall. We adjusted its depth for this shot and reduced disparity during the two whitewater occlusions. Other clips need their own masks and timing.
+3. We mapped a 105° rectilinear view onto a hemisphere with about 37.5° of ambient color on either side. Each eye occupies 3840 × 3840 pixels in the export. The conversion cannot recreate unseen scenery or enable positional parallax.
+
+[SHA-256 checksums](https://github.com/IdlePixelLab/video-to-vr180/releases/tag/polang-v1) · [Media notes](THIRD_PARTY.md)
+
+</details>
+
+## Quick playback test · Balloon valley
+
+[4-second VR180 sample](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley_SBS_180.mp4) · [Flat source](https://raw.githubusercontent.com/IdlePixelLab/video-to-vr180/main/docs/valley.mp4) · [Animation code](scripts/demo.py)
+
+The silent 1.9 MB sample is included in the Skill. Compare the nearest basket with the distant ridges. The command-line tutorial uses this clip.
+
+<details>
+<summary>View the balloon sample</summary>
+
+![Three balloons above pine forests at sunrise.](docs/preview.jpg)
+
+</details>
 
 ## Use in Codex
 
